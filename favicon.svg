@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img">
+  <title>망원 셔츠룸 가이드</title>
+  <rect width="64" height="64" rx="15" fill="hsl(263 64% 30%)"/>
+  <path d="M64 0v26L38 0Z" fill="hsl(64 68% 58%)" opacity="0.16"/>
+  <g transform="rotate(90 32 32)"><path d="M12 44 26 24l10 12 6-8 8 16Z" fill="hsl(64 68% 58%)"/><path d="M12 44 26 24l10 12" fill="none" stroke="hsl(263 24% 96%)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></g>
+</svg>

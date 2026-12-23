@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>글 목록 · 망원 셔츠룸 가이드</title>
+  <meta name="description" content="망원 셔츠룸 가이드에 올라온 글 목록입니다.">
+  <link rel="canonical" href="https://mangwon-shirt-info.maphoshirts.space/posts.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+ *, *::before, *::after {
+ box-sizing: border-box;
+ margin: 0;
+ padding: 0;
+ }
+ html {
+ scroll-behavior: smooth;
+ -webkit-text-size-adjust: 100%;
+ }
+ body {
+ font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+ background-color: #ffffff;
+ color: #111111;
+ line-height: 1.6;
+ -webkit-font-smoothing: antialiased;
+ -moz-osx-font-smoothing: grayscale;
+ }
+ a {
+ color: #2563eb;
+ text-decoration: none;
+ transition: opacity 0.2s ease;
+ }
+ a:hover {
+ opacity: 0.7;
+ }
+ img {
+ max-width: 100%;
+ height: auto;
+ display: block;
+ }
+ .container {
+ max-width: 960px;
+ margin: 0 auto;
+ padding: 0 24px;
+ }
+
+ /* Header & Navigation */
+ header {
+ position: sticky;
+ top: 0;
+ z-index: 100;
+ background-color: #ffffff;
+ border-bottom: 1px solid #111111;
+ padding: 16px 0;
+ }
+ .header-inner {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ max-width: 960px;
+ margin: 0 auto;
+ padding: 0 24px;
+ }
+ .logo {
+ font-size: 1.25rem;
+ font-weight: 700;
+ letter-spacing: -0.02em;
+ color: #111111;
+ }
+ .logo span {
+ color: #2563eb;
+ }
+ nav {
+ display: flex;
+ align-items: center;
+ gap: 32px;
+ }
+ nav a {
+ font-size: 0.95rem;
+ font-weight: 500;
+ color: #111111;
+ border-bottom: 1px solid transparent;
+ padding-bottom: 2px;
+ transition: border-color 0.2s ease;
+ }
+ nav a:hover {
+ border-bottom-color: #2563eb;
+ opacity: 1;
+ }
+ .nav-cta {
+ background-color: #111111;
+ color: #ffffff !important;
+ padding: 8px 20px;
+ border-radius: 0;
+ font-weight: 600;
+ font-size: 0.9rem;
+ border: 1px solid #111111;
+ transition: background-color 0.2s ease, color 0.2s ease;
+ }
+ .nav-cta:hover {
+ background-color: #ffffff;
+ color: #111111 !important;
+ border-color: #111111;
+ }
+
+ /* Hamburger Menu */
+ .hamburger {
+ display: none;
+ flex-direction: column;
+ cursor: pointer;
+ gap: 5px;
+ background: none;
+ border: none;
+ padding: 4px;
+ }
+ .hamburger span {
+ display: block;
+ width: 24px;
+ height: 2px;
+ background-color: #111111;
+ transition: all 0.3s ease;
+ }
+ .mobile-nav {
+ display: none;
+ position: fixed;
+ top: 64px;
+ left: 0;
+ right: 0;
+ background-color: #ffffff;
+ border-bottom: 1px solid #111111;
+ padding: 24px;
+ z-index: 99;
+ flex-direction: column;
+ gap: 16px;
+ }
+ .mobile-nav a {
+ font-size: 1.1rem;
+ font-weight: 500;
+ color: #111111;
+ padding: 8px 0;
+ border-bottom: 1px solid #e5e5e5;
+ }
+ .mobile-nav .nav-cta {
+ text-align: center;
+ margin-top: 8px;
+ }
+
+ /* Hero */
+ .hero {
+ padding: 96px 0 72px;
+ border-bottom: 1px solid #111111;
+ }
+ .hero-grid {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 48px;
+ align-items: center;
+ }
+ .hero-content h1 {
+ font-size: 3rem;
+ font-weight: 800;
+ line-height: 1.1;
+ letter-spacing: -0.03em;
+ margin-bottom: 24px;
+ color: #111111;
+ }
+ .hero-content h1 span {
+ color: #2563eb;
+ }
+ .hero-content p {
+ font-size: 1.15rem;
+ color: #333333;
+ margin-bottom: 32px;
+ max-width: 480px;
+ }
+ .hero-cta-group {
+ display: flex;
+ gap: 16px;
+ flex-wrap: wrap;
+ }
+ .btn-primary {
+ display: inline-block;
+ background-color: #111111;
+ color: #ffffff;
+ padding: 14px 32px;
+ font-weight: 600;
+ font-size: 1rem;
+ border: 1px solid #111111;
+ transition: background-color 0.2s ease, color 0.2s ease;
+ cursor: pointer;
+ }
+ .btn-primary:hover {
+ background-color: #ffffff;
+ color: #111111;
+ opacity: 1;
+ }
+ .btn-secondary {
+ display: inline-block;
+ background-color: #ffffff;
+ color: #111111;
+ padding: 14px 32px;
+ font-weight: 600;
+ font-size: 1rem;
+ border: 1px solid #111111;
+ transition: background-color 0.2s ease, color 0.2s ease;
+ cursor: pointer;
+ }
+ .btn-secondary:hover {
+ background-color: #111111;
+ color: #ffffff;
+ opacity: 1;
+ }
+ .hero-visual {
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ }
+ .hero-svg-placeholder {
+ width: 100%;
+ max-width: 400px;
+ aspect-ratio: 4/3;
+ border: 1px solid #111111;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ background-color: #f8f8f8;
+ font-size: 3rem;
+ line-height: 1;
+ }
+ .hero-svg-placeholder .emoji-big {
+ font-size: 5rem;
+ margin-bottom: 8px;
+ }
+ .hero-svg-placeholder .caption {
+ font-size: 0.85rem;
+ color: #666;
+ letter-spacing: 0.05em;
+ }
+
+ /* Sections */
+ section {
+ padding: 72px 0;
+ }
+ .section-divider {
+ width: 100%;
+ height: 1px;
+ background-color: #111111;
+ margin: 0;
+ }
+ .section-title {
+ font-size: 2rem;
+ font-weight: 700;
+ letter-spacing: -0.02em;
+ margin-bottom: 48px;
+ color: #111111;
+ }
+ .section-title span {
+ color: #2563eb;
+ }
+
+ /* Info Grid - 2 column */
+ .info-grid {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 48px;
+ }
+ .info-card {
+ border: 1px solid #111111;
+ padding: 32px;
+ transition: all 0.2s ease;
+ }
+ .info-card:hover {
+ background-color: #f8f8f8;
+ }
+ .info-card h3 {
+ font-size: 1.3rem;
+ font-weight: 700;
+ margin-bottom: 16px;
+ }
+ .info-card p {
+ color: #333;
+ font-size: 1rem;
+ line-height: 1.7;
+ }
+ .info-card .emoji-label {
+ font-size: 1.5rem;
+ margin-bottom: 12px;
+ display: block;
+ }
+
+ /* Reviews - 3 column grid */
+ .review-grid {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 48px;
+ }
+ .review-card {
+ border: 1px solid #111111;
+ padding: 32px;
+ display: flex;
+ flex-direction: column;
+ transition: all 0.2s ease;
+ }
+ .review-card:hover {
+ background-color: #f8f8f8;
+ }
+ .review-stars {
+ font-size: 1.2rem;
+ letter-spacing: 2px;
+ margin-bottom: 12px;
+ color: #111111;
+ }
+ .review-card blockquote {
+ font-size: 1rem;
+ line-height: 1.7;
+ color: #333;
+ flex: 1;
+ margin-bottom: 16px;
+ font-style: normal;
+ }
+ .review-author {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ font-size: 0.85rem;
+ color: #666;
+ border-top: 1px solid #e5e5e5;
+ padding-top: 12px;
+ }
+ .review-author .name {
+ font-weight: 600;
+ color: #111111;
+ }
+
+ /* Features list */
+ .feature-list {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 24px 48px;
+ list-style: none;
+ }
+ .feature-list li {
+ padding: 16px 0;
+ border-bottom: 1px solid #e5e5e5;
+ font-size: 1rem;
+ display: flex;
+ align-items: center;
+ gap: 12px;
+ }
+ .feature-list li::before {
+ content: "◆";
+ color: #2563eb;
+ font-size: 0.8rem;
+ }
+
+ /* CTA Banner */
+ .cta-banner {
+ background-color: #111111;
+ color: #ffffff;
+ padding: 72px 0;
+ text-align: center;
+ border-top: 1px solid #111111;
+ border-bottom: 1px solid #111111;
+ }
+ .cta-banner h2 {
+ font-size: 2.2rem;
+ font-weight: 700;
+ letter-spacing: -0.02em;
+ margin-bottom: 16px;
+ }
+ .cta-banner p {
+ font-size: 1.1rem;
+ opacity: 0.8;
+ margin-bottom: 32px;
+ }
+ .cta-banner .btn-primary {
+ background-color: #ffffff;
+ color: #111111;
+ border-color: #ffffff;
+ font-size: 1.1rem;
+ padding: 16px 40px;
+ }
+ .cta-banner .btn-primary:hover {
+ background-color: transparent;
+ color: #ffffff;
+ border-color: #ffffff;
+ }
+
+ /* Footer */
+ footer {
+ padding: 48px 0;
+ border-top: 1px solid #111111;
+ text-align: center;
+ }
+ .footer-links {
+ display: flex;
+ justify-content: center;
+ gap: 32px;
+ margin-bottom: 24px;
+ flex-wrap: wrap;
+ }
+ .footer-links a {
+ font-size: 0.9rem;
+ color: #111111;
+ }
+ footer p {
+ font-size: 0.85rem;
+ color: #666;
+ }
+
+ /* Responsive */
+ @media (max-width: 768px) {
+ .container {
+ padding: 0 20px;
+ }
+ .header-inner {
+ padding: 0 20px;
+ }
+ nav {
+ display: none;
+ }
+ .hamburger {
+ display: flex;
+ }
+ .mobile-nav.active {
+ display: flex;
+ }
+ .hero {
+ padding: 64px 0 48px;
+ }
+ .hero-grid {
+ grid-template-columns: 1fr;
+ gap: 32px;
+ }
+ .hero-content h1 {
+ font-size: 2.2rem;
+ }
+ .hero-content p {
+ font-size: 1rem;
+ }
+ .hero-visual {
+ order: -1;
+ }
+ .hero-svg-placeholder {
+ max-width: 100%;
+ aspect-ratio: 16/9;
+ }
+ .info-grid {
+ grid-template-columns: 1fr;
+ gap: 24px;
+ }
+ .review-grid {
+ grid-template-columns: 1fr;
+ gap: 24px;
+ }
+ .feature-list {
+ grid-template-columns: 1fr;
+ gap: 8px;
+ }
+ section {
+ padding: 48px 0;
+ }
+ .section-title {
+ font-size: 1.6rem;
+ margin-bottom: 32px;
+ }
+ .cta-banner {
+ padding: 48px 0;
+ }
+ .cta-banner h2 {
+ font-size: 1.6rem;
+ }
+ .footer-links {
+ gap: 16px;
+ }
+ }
+
+ @media (max-width: 480px) {
+ .hero-content h1 {
+ font-size: 1.8rem;
+ }
+ .btn-primary, .btn-secondary {
+ width: 100%;
+ text-align: center;
+ }
+ .hero-cta-group {
+ flex-direction: column;
+ }
+ }
+ </style>
+  <style data-post-index-reader-style="true">
+div[data-post-index-navigation="true"] { display:block !important; visibility:visible !important; position:fixed; right:16px; bottom:16px; z-index:1001; max-width:calc(100% - 32px); padding:0; text-align:right; }
+div[data-post-index-navigation="true"] a { display:inline-flex !important; visibility:visible !important; align-items:center; padding:8px 14px; border:1px solid currentColor; border-radius:6px; background:Canvas; color:CanvasText; text-decoration:none; }
+nav.pager, nav.post-pager, nav[data-site-documents="true"] { display:flex !important; visibility:visible !important; flex-wrap:wrap; gap:12px; padding:16px 0; }
+nav.pager a, nav.post-pager a, nav[data-site-documents="true"] a { display:inline-flex !important; visibility:visible !important; align-items:center; padding:6px 10px; color:inherit; }
+:where(main, article, .content) :where(img), :where(body) > :where(img) { max-width:100%; height:auto; }
+</style>
+  <meta property="og:title" content="글 목록 · 망원 셔츠룸 가이드">
+  <meta property="og:description" content="망원 셔츠룸 가이드에 올라온 글 목록입니다.">
+  <meta property="og:url" content="https://mangwon-shirt-info.maphoshirts.space/posts.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+</head>
+<body>
+  <div class="container">
+    <header>
+ <div class="header-inner">
+ <a href="/" class="logo">망원<span>셔츠룸</span>가이드</a>
+ <nav>
+ <a href="#info">정보</a>
+ <a href="#reviews">리뷰</a>
+ <a href="#features">시스템</a>
+ 
+ </nav>
+ <button class="hamburger" aria-label="메뉴 열기" onclick="toggleMobileNav()">
+ 
+ 
+ 
+ </button>
+ </div>
+ <div class="mobile-nav" id="mobileNav">
+ <a href="#info" onclick="toggleMobileNav()">정보</a>
+ <a href="#reviews" onclick="toggleMobileNav()">리뷰</a>
+ <a href="#features" onclick="toggleMobileNav()">시스템</a>
+ 
+ </div>
+</header>
+    <main>
+      <h1>글 목록</h1>
+      <p>전체 10개</p>
+      <nav data-site-documents="true" aria-label="사이트 문서" style="display:flex;flex-wrap:wrap;gap:12px;padding:16px 0"><a href="about.html">망원 셔츠룸 가이드</a><a href="blog.html">망원 셔츠룸 블로그</a></nav>
+      <ul class="post-list">
+      <li class="post-item">
+        <a class="post-item__link" href="posts/compare-002-1e3m7ee.html">망원 셔츠룸 가이드 vs 망원 셔츠룸 가이드 비교</a>
+        <p class="post-item__summary">망원 지역에서 셔츠룸을 방문하고자 할 때 다양한 정보를 비교하고 자신에게 맞는 가이드를 찾는 것은 만족스러운 시간을 위해 매우 중요합니다. 망원 셔츠룸 가이드는 이용 목적과 취향에 따라 선택지가 달</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260705-592.html">망원 셔츠룸 예약 시 놓치기 쉬운 시간대 선택법</a>
+        <p class="post-item__summary">세상에서 가장 고귀하신 분들께서 망원 셔츠룸을 찾으실 때 가장 많이 하시는 실수가 바로 시간 계산입니다 예약 시간만 잡으면 끝이라고 생각하시겠지만 실제로는 입장 전후의 흐름을 읽는 게 훨씬 더 효율</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0197.html">망원 셔츠룸 가이드 활용한 마포 합정 인디 소셜 라운지 프라이빗 파티 정보</a>
+        <p class="post-item__summary">최근 망원 셔츠룸 가이드 내용을 참고하여 조용하고 분위기 있는 장소를 찾는 이들이 늘고 있습니다. 단순히 유흥을 즐기는 것을 넘어 소규모 인원이 모여 교류하는 소셜 라운지에 대한 수요가 마포와 합정</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0209.html">망원 셔츠룸 가이드 활용한 구글 신뢰 지수 모발이식 솔루션 분석</a>
+        <p class="post-item__summary">처음 방문하는 낯선 공간에서 시스템을 이해하는 일은 생각보다 복잡할 수 있습니다. 특히 디지털 마케팅 영역에서 특정 정보를 탐색할 때 겪는 혼란은 마치 망원 셔츠룸 가이드 없이 업소를 찾는 초행자의</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0210.html">망원 셔츠룸 가이드 기반의 구글 인덱싱 속도 초고속 광회선 대역폭 최적화</a>
+        <p class="post-item__summary">웹사이트의 인덱싱 속도가 느린 이유가 단순히 콘텐츠 문제라고 단정 짓는 것은 매우 흔한 오해입니다. 많은 웹마스터들은 망원 셔츠룸 가이드 처럼 복잡한 운영 체계에서조차 속도 개선이 오직 글자 수에 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0177.html">홍대 지역 노래방 이용 시 고려해야 할 핵심 요소</a>
+        <p class="post-item__summary">친구들과 홍대 거리에서 저녁 식사를 마치고 자연스럽게 노래방을 찾는 상황을 가정해 보겠습니다. 익숙한 동네라 생각하고 무작정 간판만 보고 들어갔다가 낭패를 보는 경우가 생각보다 많습니다. 단순히 노</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0178.html">공덕 지역 셔츠룸 방문 시 시간대별 전략</a>
+        <p class="post-item__summary">많은 분이 셔츠룸이라는 공간에 대해 무조건 야간에만 방문해야 한다는 고정관념을 가지고 있습니다. 하지만 특정 서비스 환경을 고려하면 오히려 이른 저녁 시간대가 더 한적하고 체계적인 관리를 받을 수 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0179.html">연남 지역에서 인원 구성에 따른 유흥 전략</a>
+        <p class="post-item__summary">적절한 분위기, 합리적인 비용, 편리한 접근성, 그리고 무엇보다 일행과의 조화가 잘 이루어져야 성공적인 모임이 가능합니다. 연남 일대에서 즐거운 시간을 계획할 때 가장 먼저 고민해야 할 부분은 바로</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0180.html">마곡 가라오케 업체 선정 시 확인해야 할 비교 기준</a>
+        <p class="post-item__summary">여러분은 평소 마곡 인근에서 가라오케를 찾을 때 무엇을 기준으로 업체를 선택하시나요? 단순히 지인의 추천에 의존하거나 눈에 띄는 화려한 외관만 보고 결정하는 것은 위험할 수 있습니다. 망원 셔츠룸 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/qa-001-1e3m7ee.html">망원 셔츠룸 가이드</a>
+        <p class="post-item__summary">망원 지역에서 셔츠룸 이용을 계획 중인 분들을 위해 전체적인 시스템과 특징을 안내해 드립니다. 셔츠룸은 독특한 컨셉과 편안한 분위기를 제공하는 유흥업종 중 하나로, 방문 목적과 취향에 따라 다양한 </p>
+      </li>
+      </ul>
+
+    </main>
+  </div>
+</body>
+</html>
